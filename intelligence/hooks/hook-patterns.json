@@ -1,0 +1,88 @@
+{
+  "$comment": "Hook patterns by format and by the kind of curiosity they open. This is a decision aid, not a formula book. Use it to work out WHICH kind of hook the post needs, then write it in the user's own words. tools/hookscore.py measures the result; this file says what to reach for.",
+  "version": "1.0.0",
+
+  "principle": "A hook is not a headline. It is the first thing the viewer can act on: stay, or leave. The strongest hooks in this file all give the viewer a reason to keep watching before they have any idea what the post is about.",
+
+  "by_format": {
+    "reel_spoken": {
+      "window": "5-12 words, about two seconds",
+      "note": "Said, not read. It has to survive being said out loud by someone who is not a professional voice actor.",
+      "reach_for": ["contradiction", "cost", "timetable", "confession"]
+    },
+    "reel_on_screen": {
+      "window": "six words or fewer per card",
+      "note": "Read before it is heard. The on-screen hook is a different sentence from the spoken one, and the shorter, blunter one.",
+      "reach_for": ["number", "before-and-after", "question"]
+    },
+    "carousel_cover": {
+      "window": "one line, cut off at a cliff",
+      "note": "The cover slide is a hook. If it gives the whole point away, the swipe never happens.",
+      "reach_for": ["number", "gap", "promise"]
+    },
+    "caption_first_line": {
+      "window": "125 characters before the cut",
+      "note": "Only a hook when the caption IS the content - a photo, or a carousel cover that opens a loop. When a reel carries the hook, the caption's first line is the ask.",
+      "reach_for": ["question", "cost", "contradiction"]
+    },
+    "story_first_frame": {
+      "window": "one frame, read in under a second",
+      "note": "Nobody came to the story to be greeted. The first frame either has a reason to tap or it does not.",
+      "reach_for": ["tension", "question", "gap"]
+    }
+  },
+
+  "curiosity_types": {
+    "gap": {
+      "what_it_does": "Names something is missing without saying what.",
+      "example": "Nobody tells you this about your first 30 reels",
+      "risk": "The gap has to be closed inside the post. An open loop that never closes is not curiosity, it is bait."
+    },
+    "contradiction": {
+      "what_it_does": "States something the viewer believes is false.",
+      "example": "The first 30 reels are supposed to flop",
+      "risk": "It has to be true, or the post spends its credibility in the first two seconds."
+    },
+    "cost": {
+      "what_it_does": "Puts a price on the mistake.",
+      "example": "Two years of billing for formatting",
+      "risk": "The number has to be the user's own. Never a plausible-looking placeholder."
+    },
+    "timetable": {
+      "what_it_does": "Gives a specific schedule.",
+      "example": "Your first 30 reels should flop",
+      "risk": "Timetables get screenshotted and reused. That is fine. A vague one gets ignored."
+    },
+    "confession": {
+      "what_it_does": "Admits something the viewer would not admit.",
+      "example": "I billed four hours a week for formatting",
+      "risk": "A confession without a lesson is a therapy session, not a post."
+    },
+    "number": {
+      "what_it_does": "Puts a specific figure where a vague one would go.",
+      "example": "5 hours became 20 minutes",
+      "risk": "The number has to be real. A round number invented for the hook is the single most common fabrication in this pack."
+    },
+    "question": {
+      "what_it_does": "Asks something the viewer wants answered.",
+      "example": "Who owns the file you designed?",
+      "risk": "It is the weakest of these. A question the viewer already knows the answer to is not a hook. It is the one to reach for last."
+    }
+  },
+
+  "curiosity_gap_depth": {
+    "note": "How much of the answer the hook gives away. This is the adjustment the hook scorer cannot make for you, because it reads the hook alone.",
+    "too_open": "The viewer has no idea what is coming and no reason to stay. Reads as a scam, or as nothing.",
+    "just_right": "The viewer knows the shape of the answer and not the answer itself.",
+    "too_closed": "The hook is the whole post. There is nothing left to watch, so the viewer scrolls on having already got everything."
+  },
+
+  "before_you_pick_one": [
+    "Does the viewer know this is for them? If not, name them in the first four words.",
+    "Is there a concrete thing in it? A number, a noun, a name. Abstract hooks score zero.",
+    "Can it be said in two seconds?",
+    "Does the post deliver what the hook promised? The hook is a contract, and the scorer cannot check the other side of it. Only you can."
+  ],
+
+  "honest_limits": "None of this is measured against the algorithm. It is a description of what strong hooks tend to share, and a way of picking which kind to try. The hook scorer was measured at AUC 0.83 separating real hooks from deliberately bad ones, and AUC 0.56 separating a creator's hits from their own misses. It kills weak hooks. It does not pick winners, and neither does this file."
+}

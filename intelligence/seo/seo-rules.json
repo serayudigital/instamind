@@ -1,0 +1,78 @@
+{
+  "$comment": "How Instagram search finds things, and where the words have to go. This is about being findable for the phrase your audience actually types. It is not about gaming a ranking function nobody outside Instagram can see.",
+  "version": "1.0.0",
+
+  "principle": "Instagram search reads words. The old way of being found was a hashtag, and that lever is gone. The new way is a phrase, written in a sentence a human would type, in the places Instagram indexes.",
+
+  "where_words_are_read": {
+    "caption": {
+      "indexed": true,
+      "note": "The main one. Search reads the caption text, so the phrase goes in the caption as prose, not as a tag.",
+      "check": "Read the caption as a sentence. Would a person type this phrase to find this post?"
+    },
+    "name_field": {
+      "indexed": true,
+      "note": "30 characters, the bold line, not the handle. It is a search field that people read, so it carries both the name and the thing they do.",
+      "check": "Does it contain a term somebody would search? 'Dana Ruiz | Proposal templates' beats 'Dana Ruiz'."
+    },
+    "bio": {
+      "indexed": true,
+      "note": "One line of visible space and one link. It is read by people and by search, so it is worth a phrase.",
+      "check": "Does the first line say what the account is for, in the words a stranger would use?"
+    },
+    "alt_text": {
+      "indexed": true,
+      "note": "Read by screen readers and by Instagram. Twenty seconds of writing, and it is the one text field that carries what the post actually shows.",
+      "check": "Would somebody searching for this description find it?"
+    },
+    "hashtag": {
+      "indexed": true,
+      "note": "Still indexed, but capped at five per post since 18 December 2025, and they are labels, not a distribution lever. Use them as topic tags.",
+      "check": "Would each one describe the post to a stranger? '#viral' does not."
+    },
+    "spoken_and_on_screen": {
+      "indexed": false,
+      "note": "Instagram does not transcribe your spoken hook for search, and on-screen text is not indexed either. A keyword that only appears on screen is a keyword nobody can find you by.",
+      "check": "Is the search phrase also in the caption?"
+    },
+    "audio_name": {
+      "indexed": true,
+      "note": "The name of the audio is a searchable string, which is how a sound becomes findable.",
+      "check": "Is the audio named something a person would search for?"
+    },
+    "comment_first": {
+      "indexed": true,
+      "note": "Comments are indexed, and the first comment is where a link usually goes because caption bodies are not clickable.",
+      "check": "Does the first comment carry the phrase the caption could not carry?"
+    }
+  },
+
+  "choosing_terms": {
+    "note": "The terms come from the audience, not from a keyword tool.",
+    "sources": [
+      "the questions people ask in the DMs and the comments - write them down as they come",
+      "the words the audience uses for the problem, which are usually not the words the account uses for the solution",
+      "the search terms already in shared/brand-memory/audience.md, if they are filled in",
+      "the phrasing of a competitor's caption that ranks for the thing you want"
+    ],
+    "test": "Would a person type this phrase into a search box? 'client proposals' yes. 'proposal optimization framework' no.",
+    "count": "two or three per post. More than that and none of them is the one the post is actually about.",
+    "note_on_tools": "there is no keyword volume number here and there is no third-party tool for Instagram search volume. Nobody publishes it. Volume is not knowable from outside, so it is estimated from the audience's own words."
+  },
+
+  "placement": {
+    "rule": "The phrase appears once, as part of a sentence that reads normally.",
+    "prefer": ["line one, if the caption is the content", "line three, in the first body paragraph", "the last line, before the ask"],
+    "avoid": ["a keyword block at the bottom", "a sentence that exists only to hold the phrase", "the same phrase five times", "a phrase that breaks the grammar to fit"],
+    "why": "Instagram reads the caption as text. A phrase that reads like a human wrote it is also a phrase a human would type."
+  },
+
+  "what_is_not_a_fact": [
+    "There is no known posting-time effect for search.",
+    "No third-party tool has Instagram search volume. A number that claims to is a guess.",
+    "Nobody knows whether a keyword in the caption or in the alt text is weighted higher. Both are indexed; which one matters more is not public.",
+    "Hashtags do not increase reach. The platform said so in December 2025."
+  ],
+
+  "honest_limits": "Being findable is not the same as being shown. Search is one door into the feed, and how wide it opens is not something anybody outside Instagram can tell you. What this file does is make sure the words are where a search can reach them."
+}

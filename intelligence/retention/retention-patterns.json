@@ -1,0 +1,74 @@
+{
+  "$comment": "Retention devices, and what kills each one. Retention is the layer nobody outside Instagram can measure for you, so everything here is a check you can run on the draft, not a prediction of the retention graph.",
+  "version": "1.0.0",
+
+  "principle": "People leave a Reel at the first moment they stop getting something. Not because it got boring in the abstract, but because the next three seconds are predictable. Retention work is the work of making the next three seconds not predictable.",
+
+  "devices": {
+    "open_loop": {
+      "what_it_is": "Something is named and then not resolved until the end.",
+      "check": "Can you point at the sentence where the loop closes? If you cannot, the post is baiting.",
+      "kills_it": ["resolving it in the first five seconds", "resolving it twice", "never resolving it"]
+    },
+    "pattern_interrupt": {
+      "what_it_is": "Something changes that the viewer did not expect - a cut, a face, a number, a volume drop, a prop.",
+      "check": "Count the changes. A Reel with no visual change for eight seconds is where the swipe starts.",
+      "kills_it": ["interrupting every second, which reads as nervous", "one change, at the start, and then nothing"]
+    },
+    "information_density": {
+      "what_it_is": "Every beat carries something the previous beat did not.",
+      "check": "Read the beats one by one. If a beat could be deleted without losing anything, it should be deleted.",
+      "kills_it": ["restating the hook", "a beat of setup before the point", "two beats saying the same thing more politely"]
+    },
+    "concrete_turn": {
+      "what_it_is": "The moment the general becomes specific. 'Freelancers need better contracts' becomes 'clause four is where the file ownership goes'.",
+      "check": "Is there a moment where the abstract drops away? If the whole post stays abstract, there is no turn.",
+      "kills_it": ["the turn happening in the caption instead of the video", "a turn with nothing on the other side of it"]
+    },
+    "payoff": {
+      "what_it_is": "The thing the hook promised, delivered.",
+      "check": "Does the last five seconds deliver the hook's promise? A hook that outruns its post is the most common reason a good hook does not work.",
+      "kills_it": ["a teaser ending", "a recap instead of a payoff", "ending on a question"]
+    },
+    "loop": {
+      "what_it_is": "The last line echoes the first, so a second watch is seamless.",
+      "check": "Read the first line and the last line side by side. Do they rhyme, or does the last one answer the first?",
+      "kills_it": ["a loop that feels like a trick", "looping a video that was already short"]
+    }
+  },
+
+  "beat_structures": {
+    "note": "The shape of a Reel by target length. Not a script - a shape to fill in.",
+    "15_seconds": {
+      "beats": 3,
+      "shape": ["hook", "one point", "payoff"],
+      "note": "One idea only. There is no room for a second point and no room for a warm-up."
+    },
+    "30_seconds": {
+      "beats": 7,
+      "shape": ["hook", "stake", "point one", "turn", "point two", "payoff", "ask"],
+      "note": "The default. Two points and a turn between them, so the middle is not flat."
+    },
+    "60_seconds": {
+      "beats": 14,
+      "shape": ["hook", "stake", "context", "point one", "turn", "point two", "point three", "proof", "payoff", "ask"],
+      "note": "Longer means more ways to lose them. It needs a real turn in the middle and a reason to stay that is not 'more coming'."
+    }
+  },
+
+  "story_retention": {
+    "note": "Stories are not reels. The viewer is holding a finger on the screen and can leave in one motion, so every frame has to justify the next one.",
+    "frames": "one idea per frame",
+    "progress": "a visible reason to keep going - a numbered series, a countdown, a list the viewer can see the end of",
+    "kills_it": ["a story that opens with the logo", "frames that repeat the caption", "a story with no progress indicator and no hook into the next frame"]
+  },
+
+  "carousel_retention": {
+    "note": "A carousel is a retention problem with slides. The swipe is the beat, and each slide has to make the next swipe inevitable.",
+    "slide": "one idea per slide, and the slide has to be worth the swipe on its own",
+    "arc": "the last slide has to be worth the whole set - a summary the viewer wants to screenshot, or the ask they have been waiting for",
+    "kills_it": ["a cover that gives the whole point away", "slides that build to nothing", "a last slide that is just a logo"]
+  },
+
+  "honest_limits": "None of these are measurements of the retention graph, and none of them predict it. They are checks that catch the failures that show up in a retention graph as a cliff: a static opening, a flat middle, a payoff that does not arrive. Read the retention graph after you post. It is the only real signal there is."
+}

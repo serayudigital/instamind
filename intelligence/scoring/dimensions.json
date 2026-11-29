@@ -1,0 +1,146 @@
+{
+  "$comment": "Component weights for the seven InstaMind scores. Every score is an estimate of quality against written criteria, NOT a prediction of how the Instagram algorithm will perform the post.",
+  "version": "1.0.0",
+
+  "scores": {
+    "hook": {
+      "label": "Hook Score",
+      "weight": 0.30,
+      "components": {
+        "length":     { "label": "LENGTH",     "weight": 0.20, "basis": "Can it be said in under 3 seconds? 5-12 words." },
+        "specificity":{ "label": "SPECIFICITY","weight": 0.25, "basis": "A number, a name, or a concrete noun. Abstract scores zero." },
+        "stakes":     { "label": "STAKES",     "weight": 0.25, "basis": "Something is at stake. Tension, cost, negation." },
+        "frontload":  { "label": "FRONTLOAD",  "weight": 0.20, "basis": "The payload word is not in position nine." },
+        "address":    { "label": "ADDRESS",    "weight": 0.10, "basis": "Aimed at one viewer, or floating in the air." }
+      },
+      "ceiling_rule": "The weakest component caps the score. One bad property is enough for the thumb to keep moving.",
+      "measured": "AUC 0.83 on deliberately bad hooks; AUC 0.56 separating a creator's hits from their own misses (0.50 is a coin flip). Use it to kill weak hooks, not to pick winners."
+    },
+
+    "content": {
+      "label": "Content Score",
+      "weight": 0.25,
+      "components": {
+        "value":      { "label": "VALUE",      "weight": 0.35, "basis": "Does the viewer learn or get something they could not get elsewhere?" },
+        "clarity":    { "label": "CLARITY",    "weight": 0.30, "basis": "One idea per beat. Could a stranger repeat it back?" },
+        "originality":{ "label": "ORIGINALITY","weight": 0.20, "basis": "A position, a specific experience, or a number that is not stock." },
+        "structure":  { "label": "STRUCTURE",  "weight": 0.15, "basis": "Does it hold the format's shape? Hook, stake, body, payoff." }
+      },
+      "ceiling_rule": "A draft with no concrete detail cannot score above 40, whatever else it does well."
+    },
+
+    "retention": {
+      "label": "Retention Score",
+      "weight": 0.15,
+      "components": {
+        "pacing":          { "label": "PACING",          "weight": 0.30, "basis": "Beat length under 4 seconds. A static frame is where people leave." },
+        "storytelling":    { "label": "STORYTELLING",    "weight": 0.25, "basis": "Open loop, tension, payoff. Something unresolved until the end." },
+        "information_density": { "label": "INFO DENSITY", "weight": 0.25, "basis": "Is there something new in each beat, or is it restating?" },
+        "loop":            { "label": "LOOP",            "weight": 0.20, "basis": "Does the last line echo the hook? Second watches are free reach." }
+      },
+      "ceiling_rule": "A beat longer than 4 seconds caps retention at 60."
+    },
+
+    "engagement": {
+      "label": "Engagement Score",
+      "weight": 0.10,
+      "components": {
+        "discussion": { "label": "DISCUSSION", "weight": 0.30, "basis": "Is there a point of view somebody would argue with?" },
+        "relevance":  { "label": "RELEVANCE",  "weight": 0.30, "basis": "Does it speak to the stated audience, not to everyone?" },
+        "interaction":{ "label": "INTERACTION","weight": 0.25, "basis": "One ask, and it is the right ask for this post's job." },
+        "shareability":{ "label": "SHAREABLE", "weight": 0.15, "basis": "Would somebody send this to one person?" }
+      },
+      "ceiling_rule": "More than one ask caps engagement at 50. Two asks is the same as none."
+    },
+
+    "seo": {
+      "label": "SEO Score",
+      "weight": 0.08,
+      "components": {
+        "keyword":         { "label": "KEYWORD",         "weight": 0.35, "basis": "Target terms present in the caption text, not only in hashtags." },
+        "topic_relevance": { "label": "TOPIC RELEVANCE", "weight": 0.30, "basis": "Does the content actually answer what the searcher typed?" },
+        "discoverability": { "label": "DISCOVERABILITY", "weight": 0.20, "basis": "Terms inside the 125-character visible window, not below the fold." },
+        "naturalness":     { "label": "NATURALNESS",     "weight": 0.15, "basis": "Keywords read as language. Keyword stuffing is a penalty, not a boost." }
+      },
+      "ceiling_rule": "Hashtag stuffing does not raise the SEO score. It caps it at 40."
+    },
+
+    "brand": {
+      "label": "Brand Score",
+      "weight": 0.07,
+      "components": {
+        "voice":         { "label": "VOICE",         "weight": 0.35, "basis": "Matches the voice profile: pace, contractions, register, words used and avoided." },
+        "consistency":   { "label": "CONSISTENCY",   "weight": 0.25, "basis": "Says the same thing as the last five posts. Not a new persona." },
+        "positioning":   { "label": "POSITIONING",   "weight": 0.25, "basis": "Reinforces the stated position rather than drifting." },
+        "claims_safety": { "label": "CLAIMS SAFETY", "weight": 0.15, "basis": "No claim outside the allowed set. No fabricated number." }
+      },
+      "ceiling_rule": "A prohibited claim scores the brand dimension 0. A word from never_say caps it at 40. An unfilled placeholder caps it at 30. Each of those also trips a FAIL override, so the tool exits non-zero. A fabricated metric is not detected by the script - the model reports it."
+    },
+
+    "conversion": {
+      "label": "Conversion Score",
+      "weight": 0.05,
+      "components": {
+        "cta":          { "label": "CTA",          "weight": 0.35, "basis": "One clear next step that matches the post's job." },
+        "intent":       { "label": "INTENT",       "weight": 0.30, "basis": "The audience is in a buying frame, not a browsing frame." },
+        "audience_fit": { "label": "AUDIENCE FIT", "weight": 0.20, "basis": "The ask suits this specific segment." },
+        "path":         { "label": "PATH",         "weight": 0.15, "basis": "The next step is frictionless. Where does the click land?" }
+      },
+      "ceiling_rule": "A post with no ask cannot score above 30 on conversion."
+    }
+  },
+
+  "overrides": [
+    {
+      "id": "unfilled-placeholder",
+      "applies_to": ["brand", "content"],
+      "when": "The draft still contains a {{placeholder}} the user has not supplied.",
+      "effect": "FAIL",
+      "message": "Unfilled placeholder. Ask the user for the real value, or cut the sentence."
+    },
+    {
+      "id": "no-fabricated-metrics",
+      "applies_to": ["brand", "content"],
+      "when": "A number, outcome, client or name appears that the user has not supplied.",
+      "effect": "FAIL",
+      "message": "Fabricated metric. Replace with {{your number}} and flag it."
+    },
+    {
+      "id": "prohibited-claim",
+      "applies_to": ["brand", "conversion"],
+      "when": "A claim appears that is in the prohibited-claims list.",
+      "effect": "FAIL",
+      "message": "Claim is outside the approved set. Remove it."
+    },
+    {
+      "id": "link-in-caption",
+      "applies_to": ["seo", "conversion"],
+      "when": "A URL appears in the caption body.",
+      "effect": "WARN",
+      "message": "Captions are not clickable. Move the link to the bio or the DM."
+    },
+    {
+      "id": "off-voice",
+      "applies_to": ["brand"],
+      "when": "The draft uses a word listed under 'Words I would never say out loud'.",
+      "effect": "FAIL",
+      "message": "Word is off-limits for this brand."
+    }
+  ],
+
+  "verdicts": {
+    "STRONG":  { "min": 75, "note": "Ready to ship." },
+    "SOLID":   { "min": 60, "note": "Usable. Fix the weakest component if there is time." },
+    "REVISE":  { "min": 40, "note": "Rewrite the weakest component before shipping." },
+    "WEAK":    { "min": 0,  "note": "Do not ship. Start from the weakest component." }
+  },
+
+  "output_contract": [
+    "Overall score per dimension.",
+    "Score and detail for every component.",
+    "The weakest component, named.",
+    "A concrete fix for the weakest component.",
+    "A revised version of that component, not the whole draft.",
+    "Any FAIL overrides, listed separately."
+  ]
+}

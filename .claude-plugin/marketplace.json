@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "serayu-mind",
+  "description": "Open-source AI agent skills for social media platforms",
+  "owner": {
+    "name": "Serayu Digital",
+    "url": "https://github.com/serayudigital"
+  },
+  "plugins": [
+    {
+      "name": "instamind",
+      "description": "Instagram intelligence and agent skills: a brand-memory-backed orchestrator, seven-dimension content scoring, hook intelligence with measured accuracy, caption linting, and a quality control pipeline.",
+      "source": "./",
+      "category": "productivity",
+      "homepage": "https://github.com/serayudigital/instamind"
+    }
+  ]
+}

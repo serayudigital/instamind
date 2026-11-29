@@ -1,0 +1,66 @@
+{
+  "$comment": "What kinds of trend exist, how fast each one dies, and how to decide whether to jump. A trend is a thing that is being used right now. Whether using it will work for you is a different question, and this file keeps the two apart.",
+  "version": "1.0.0",
+
+  "principle": "A trend is a container. The container is not the content - it is the reason people stopped scrolling for a moment. The value is in what you put inside it, and a trend used with nothing inside it is the emptiest possible post.",
+
+  "types": {
+    "audio": {
+      "decay_days": 7,
+      "note": "Moves fastest and dies fastest. The half-life is about a week, and after two weeks the audio is the thing people skip.",
+      "use_when": "you can say something in your own voice that fits the beat",
+      "skip_when": "the post only works with the audio and would be empty without it",
+      "risk": "The audio is somebody else's identity. A trend audio used with content that contradicts the creator who owns it reads as a fake."
+    },
+    "format": {
+      "decay_days": 21,
+      "note": "A format lasts longer than an audio because it is a shape, not a sound. The shape stays useful long after the example that named it is forgotten.",
+      "use_when": "you have something that genuinely fits the shape",
+      "skip_when": "you are putting your normal content into the shape to be part of it",
+      "risk": "A format used once and abandoned teaches the audience nothing about you."
+    },
+    "topic": {
+      "decay_days": 30,
+      "note": "A subject everybody is talking about right now. It decays slowly and it is the most useful of the five, because it does not tie your content to a sound.",
+      "use_when": "you have a real angle on it, not just the topic",
+      "skip_when": "your post would be the hundredth summary of what everybody already said",
+      "risk": "Topic-chasing without an angle produces the most forgettable post in your feed."
+    },
+    "visual": {
+      "decay_days": 14,
+      "note": "A look - the transition, the framing, the on-screen layout. Decays faster than a topic and slower than an audio.",
+      "use_when": "the look suits your brand's visual guidelines",
+      "skip_when": "it would break shared/brand-memory/visual-guidelines.md",
+      "risk": "A borrowed look that fights the account's own look makes the account look less like itself, not more current."
+    },
+    "hashtag": {
+      "decay_days": 21,
+      "note": "A tag as a topic label rather than a reach lever. Capped at five per post since 18 December 2025.",
+      "use_when": "it describes the post to a stranger",
+      "skip_when": "it is a reach play. It is not one any more."
+    }
+  },
+
+  "the_three_questions": {
+    "note": "Before jumping on anything, three questions. tools/trend_analyzer.py scores these four things against each other for the trends you collected.",
+    "crowding": "How many accounts in your niche are already doing it? Under about a hundred is early. Over a hundred and a half is a crowd, and you are one more.",
+    "freshness": "How many days old is it? The decay window per type is above. Past it, you are late, and late is the same as not at all.",
+    "fit": "Does it serve a pillar you actually post on? A trend off-pillar brings in people who will never buy anything and never follow."
+  },
+
+  "entering": {
+    "note": "There is a window, and it is earlier than most people wait for.",
+    "too_early": "Before the format has been picked up at all, nobody recognises it and the trend has no shape yet. You are guessing.",
+    "the_window": "After roughly a dozen accounts are using it, and before it is everywhere. That is where a specific version beats the generic one.",
+    "too_late": "When it is already everywhere, the only posts that travel are the ones that make it their own. If you cannot say what your version says that the others do not, skip it."
+  },
+
+  "what_a_trend_is_not": [
+    "A hashtag, which is a label and not a lever.",
+    "A guarantee of reach. Nothing here predicts distribution.",
+    "A strategy. A trend with no pillar behind it fills a feed with posts that do not compound.",
+    "A reason to post. If nothing else in the plan is worth posting, a trend is not the answer."
+  ],
+
+  "honest_limits": "There is no reach prediction in this file, and there is no trend score that predicts one. tools/trend_analyzer.py ranks what you collected against crowding, freshness, momentum and pillar fit - four real things - and tells you which of your batch is the best of the four. That is a ranking, not a forecast."
+}

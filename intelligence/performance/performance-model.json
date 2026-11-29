@@ -1,0 +1,76 @@
+{
+  "$comment": "What each engagement lever actually means, and how to read a set of numbers without fooling yourself. The levers are not equally valuable and they are not interchangeable, and the ordering below is the whole point.",
+  "version": "1.0.0",
+
+  "principle": "Every engagement is a different sentence about the viewer. A like says they saw it. A save says they want it later. A share says they thought of somebody else. A follow says they want more. They are not points on the same scale - they are different intents, and the mix matters more than the total.",
+
+  "levers": {
+    "like": {
+      "intent": "I saw it.",
+      "strength": "weakest signal",
+      "note": "Cheap to give and easy to get by accident. A high like count with nothing else is a post that was seen and not felt.",
+      "cost_to_earn": "low",
+      "reads_as": "reach"
+    },
+    "comment": {
+      "intent": "I have something to say about this.",
+      "strength": "strong",
+      "note": "A comment is a person spending words on you. It is also the one lever that can be bought, so treat a spike of short comments as a question, not a win.",
+      "cost_to_earn": "medium",
+      "reads_as": "conversation"
+    },
+    "save": {
+      "intent": "I want this again.",
+      "strength": "strong",
+      "note": "The closest thing to intent that a free action can carry. A save says the content was worth keeping, which is what reference material and templates get.",
+      "cost_to_earn": "medium",
+      "reads_as": "value"
+    },
+    "share": {
+      "intent": "Somebody else needs this.",
+      "strength": "strongest",
+      "note": "A share is the viewer spending their own social credit on your post. It is the hardest one to get and the one that most reliably reaches people outside your followers.",
+      "cost_to_earn": "high",
+      "reads_as": "recommendation"
+    },
+    "follow": {
+      "intent": "I want more of this.",
+      "strength": "strongest of all",
+      "note": "The only lever that changes the size of the next post's audience. A post that does not produce follows is a post that borrows reach from the next one.",
+      "cost_to_earn": "high",
+      "reads_as": "conversion"
+    }
+  },
+
+  "reading_a_set": {
+    "high_likes_low_saves": "Seen and forgotten. Nothing in it was worth keeping. The fix is usually specificity: a number, a template, a clause somebody would want to reuse.",
+    "high_saves_low_shares": "Useful but private. People keep it for themselves. It builds the account and it does not bring new people in. This is the normal state of a reference post and it is fine to be here.",
+    "high_shares_low_follows": "Wider than it is deep. The post travelled but did not say what the account is for. Fix the profile and the ask, not the content.",
+    "high_follows_low_views": "The opposite, and rare. Small and growing. Do not change anything.",
+    "everything_flat": "Nothing is working. Do not change ten things. Change the hook first, because every other lever sits downstream of whether the post was watched at all."
+  },
+
+  "what_counts_as_a_baseline": {
+    "note": "There is no published benchmark for a good engagement rate for your niche, and any tool selling you one is selling you a guess.",
+    "yours": "Your own last twenty posts. The median of your own engagement rate is the only baseline that means anything.",
+    "sample": "Twenty posts before you compare. Below five, tools/analytics.py refuses to compare formats, because that is a hint and not a finding.",
+    "compare_within": "Compare formats against each other on the same account, over the same period. Reach changes; the ratio between your own formats does not."
+  },
+
+  "the_four_questions": {
+    "note": "The order to ask them in, because the answer to each one changes what to ask next.",
+    "did_they_watch": "Retention. Read the retention graph, not the impressions. The average watch time and the percentage watched to the end are the two numbers that matter, and they are only visible to you.",
+    "did_it_land": "Saves and shares. These are the intent levers.",
+    "did_it_speak": "Comments. Volume and what they say.",
+    "did_they_stay": "Follows. And profile visits, which you can see even when the follow does not happen yet."
+  },
+
+  "what_is_not_a_fact": [
+    "No engagement rate is good or bad in the abstract. It depends on the niche, the format and the account size.",
+    "Nobody outside Instagram knows the ranking function.",
+    "A spike from a giveaway measures the giveaway, not the content.",
+    "Buying reach teaches you nothing transferable. The numbers it produces do not predict the numbers an earned post produces."
+  ],
+
+  "honest_limits": "Every number in this file is a lever to look at, not a number to reach. There is no target engagement rate here, because a target would be a number invented by somebody who has never seen your account. tools/analytics.py reads your own rows and compares them to each other, and it says so when the sample is too small to conclude anything."
+}

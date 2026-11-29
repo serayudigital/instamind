@@ -1,0 +1,15 @@
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+*.tmp
+
+# Local working files, not part of the toolkit.
+.env
+scratch/
+*.local.md
+
+# Runtime output written by the skills. Regenerable, so not versioned.
+# The README in that folder is part of the toolkit and stays tracked.
+shared/state/*.md
+!shared/state/README.md
