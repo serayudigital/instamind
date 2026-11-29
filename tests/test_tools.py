@@ -13,6 +13,7 @@ changes what it reports, the skill that documents it needs to change too,
 and this suite is where that gets noticed.
 """
 
+import json
 import os
 import sys
 import tempfile
@@ -498,27 +499,18 @@ class TestPack(unittest.TestCase):
     def test_the_readme_skill_count_matches_the_repo(self):
         """The README states how many skills there are. Keep it true.
 
-        The count is written in words, so a new skill means editing the
-        sentence too. That is the point: a wrong number in the README is
-        a promise the pack does not keep.
+        A wrong number in the README is a promise the pack does not keep,
+        so the count is checked against the folders under skills/ and
+        split back into the orchestrator and the specialists.
         """
         import re
         with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as fh:
             readme = fh.read()
-        match = re.search(r"^([A-Z][a-z-]+) skills: one orchestrator, "
-                          r"([a-z-]+) specialists\.$", readme, re.M)
+        match = re.search(r"^(\d+) skills: one orchestrator, "
+                          r"(\d+) specialists\.$", readme, re.M)
         self.assertIsNotNone(match, "README lost its skill count sentence")
-        words = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5,
-                 "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,
-                 "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14,
-                 "fifteen": 15, "sixteen": 16, "seventeen": 17,
-                 "eighteen": 18, "nineteen": 19, "twenty": 20,
-                 "twenty-one": 21, "twenty-two": 22, "twenty-three": 23,
-                 "twenty-four": 24, "twenty-five": 25, "twenty-six": 26,
-                 "twenty-seven": 27, "twenty-eight": 28, "twenty-nine": 29,
-                 "thirty": 30}
-        total = words[match.group(1).lower()]
-        specialists = words[match.group(2).lower()]
+        total = int(match.group(1))
+        specialists = int(match.group(2))
         actual = len([d for d in os.listdir(os.path.join(ROOT, "skills"))
                       if os.path.isdir(os.path.join(ROOT, "skills", d))])
         self.assertEqual(actual, total,
@@ -545,6 +537,61 @@ class TestPack(unittest.TestCase):
         self.assertEqual(listed - actual, set(),
                          f"README lists skills that do not exist: "
                          f"{sorted(listed - actual)}")
+
+    def test_the_readme_package_counts_match_the_repo(self):
+        """Every count the README states about the pack has to be true.
+
+        The numbers are claims: how many brand memory files there are, how
+        many tools, how many tests. A reader takes them at face value, so
+        they are checked against what is actually in the repository.
+        """
+        import re
+        with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as fh:
+            readme = fh.read()
+
+        def count_dirs(*parts):
+            path = os.path.join(ROOT, *parts)
+            return len([d for d in os.listdir(path)
+                        if os.path.isdir(os.path.join(path, d))])
+
+        def count_files(*parts):
+            path = os.path.join(ROOT, *parts)
+            total = 0
+            for _, _, files in os.walk(path):
+                total += len(files)
+            return total
+
+        tool_count = len([f for f in os.listdir(os.path.join(ROOT, "tools"))
+                          if f.endswith(".py")])
+        brand_memory = count_files("shared", "brand-memory")
+        intelligence = count_dirs("intelligence")
+        with open(os.path.join(ROOT, "intelligence", "scoring",
+                               "dimensions.json"), encoding="utf-8") as fh:
+            dimensions = len(json.load(fh)["scores"])
+        with open(os.path.join(ROOT, "tests", "test_tools.py"),
+                  encoding="utf-8") as fh:
+            test_count = len(re.findall(r"^\s+def test_", fh.read(), re.M))
+
+        claims = {
+            r"^(\d+) files in `shared/brand-memory/`": brand_memory,
+            r"^Content is scored on \*\*(\d+) independent dimensions\*\*":
+                dimensions,
+            r"^Around that sit (\d+) more specs": intelligence - 1,
+            r"^(\d+) tools take the tables": 2,
+            r"^(\d+) stages, every time": 7,
+            r"^(\d+) tests over the (\d+) tools": (test_count, tool_count),
+        }
+        for pattern, expected in claims.items():
+            match = re.search(pattern, readme, re.M)
+            self.assertIsNotNone(match, f"README lost the count: {pattern}")
+            if isinstance(expected, tuple):
+                for got, want in zip(match.groups(), expected):
+                    self.assertEqual(int(got), want,
+                                     f"README says {got}, the repo has {want}")
+            else:
+                self.assertEqual(int(match.group(1)), expected,
+                                 f"README says {match.group(1)}, the repo "
+                                 f"has {expected}")
 
 
 if __name__ == "__main__":

@@ -18,12 +18,12 @@ Built by [Serayu Digital](https://github.com/serayudigital).
 
 ## What makes it different
 
-Three things, and they are the reason this exists rather than another prompt
+3 things, and they are the reason this exists rather than another prompt
 collection.
 
 ### Brand Memory
 
-Eleven files in `shared/brand-memory/` hold who you are, who you talk to,
+11 files in `shared/brand-memory/` hold who you are, who you talk to,
 what you sell, what you may not claim, and what your good posts looked like.
 
 Every skill reads them. The result is that no skill ever asks "who are you
@@ -32,7 +32,7 @@ same person.
 
 ### The Intelligence Layer
 
-Content is scored on **seven independent dimensions** — Hook, Content,
+Content is scored on **7 independent dimensions** — Hook, Content,
 Retention, Engagement, SEO, Brand, Conversion — each broken into weighted
 components.
 
@@ -42,7 +42,7 @@ and a revised version of that one component. Not a total number and a shrug.
 The criteria live in `intelligence/scoring/dimensions.json` and you can edit
 them. The score is only as good as the criteria behind it.
 
-Around that sit five more specs, one per layer — `intelligence/hooks/`,
+Around that sit 5 more specs, one per layer — `intelligence/hooks/`,
 `intelligence/retention/`, `intelligence/seo/`, `intelligence/trends/` and
 `intelligence/performance/`. Each one holds the reasoning for a decision a
 skill has to make: what kind of hook this post needs, what holds a viewer
@@ -51,7 +51,7 @@ trend decays, and what a save actually means compared to a like.
 
 ### It reads your own numbers back
 
-Two tools take the tables you fill in by hand and give them back as a
+2 tools take the tables you fill in by hand and give them back as a
 decision. `analytics.py` reads your post metrics and answers which format
 earns the most per view, which lever your content is not pulling, and
 whether a higher hook score actually paid off **for you**. `trend_analyzer.py`
@@ -64,7 +64,7 @@ tell you when the sample is too small to conclude anything.
 
 ### The Quality Control Pipeline
 
-Seven stages, every time: Input & Context → Research → Generation →
+7 stages, every time: Input & Context → Research → Generation →
 Scoring → Optimization → Validation → Final Output.
 
 The stages with a tool behind them use the tool. The scoring stage is not
@@ -109,7 +109,7 @@ treated as unset rather than guessed at.
 
 ## The skills
 
-Twenty-four skills: one orchestrator, twenty-three specialists.
+24 skills: one orchestrator, 23 specialists.
 
 ### The orchestrator
 
@@ -125,7 +125,7 @@ Twenty-four skills: one orchestrator, twenty-three specialists.
 | `ig-caption` | Caption linted against the feed truncation, with search terms placed |
 | `ig-carousel` | Slide sequence with a swipe arc and one idea per slide |
 | `ig-story` | Sequence, poll, and link sticker timed to the funnel |
-| `ig-repurpose` | One piece of content into the other formats, without repeating itself |
+| `ig-repurpose` | 1 piece of content into the other formats, without repeating itself |
 | `ig-visual` | Art direction, shot list, and on-screen text spec |
 
 ### Strategy and research
@@ -206,7 +206,7 @@ usable as a gate, not just a report.
 python tests/test_tools.py
 ```
 
-Forty-six tests over the nine tools and the pack itself: every tool runs,
+49 tests over the 9 tools and the pack itself: every tool runs,
 every skill's frontmatter parses, every `tools/` path a skill names exists,
 every `intelligence/` layer has a spec, and the FAIL overrides actually fail.
 No dependencies beyond the standard library.
@@ -261,12 +261,12 @@ serayudigital/instamind/
 │   ├── trends/                  what a trend is and how it decays
 │   └── performance/             what each engagement actually means
 ├── shared/
-│   ├── brand-memory/            eleven files, yours to fill
+│   ├── brand-memory/            11 files, yours to fill
 │   ├── knowledge/               hook formulas, AI-slop lexicon, profile rubric
 │   ├── guidelines/              platform facts and the writing rules
 │   ├── templates/               brief, receipt, hook bank
 │   └── state/                   runtime output: swipe, plan, log
-├── tools/                       nine Python tools
+├── tools/                       9 Python tools
 ├── tests/                       one suite, every tool and every skill
 └── LICENSE
 ```
