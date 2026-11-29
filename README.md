@@ -109,6 +109,8 @@ treated as unset rather than guessed at.
 
 ## The skills
 
+Twenty-four skills: one orchestrator, twenty-three specialists.
+
 ### The orchestrator
 
 | Skill | What it does |

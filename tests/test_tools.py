@@ -495,6 +495,57 @@ class TestPack(unittest.TestCase):
         for rel in expected:
             self.assertTrue(os.path.isfile(os.path.join(base, rel)), rel)
 
+    def test_the_readme_skill_count_matches_the_repo(self):
+        """The README states how many skills there are. Keep it true.
+
+        The count is written in words, so a new skill means editing the
+        sentence too. That is the point: a wrong number in the README is
+        a promise the pack does not keep.
+        """
+        import re
+        with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as fh:
+            readme = fh.read()
+        match = re.search(r"^([A-Z][a-z-]+) skills: one orchestrator, "
+                          r"([a-z-]+) specialists\.$", readme, re.M)
+        self.assertIsNotNone(match, "README lost its skill count sentence")
+        words = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5,
+                 "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,
+                 "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14,
+                 "fifteen": 15, "sixteen": 16, "seventeen": 17,
+                 "eighteen": 18, "nineteen": 19, "twenty": 20,
+                 "twenty-one": 21, "twenty-two": 22, "twenty-three": 23,
+                 "twenty-four": 24, "twenty-five": 25, "twenty-six": 26,
+                 "twenty-seven": 27, "twenty-eight": 28, "twenty-nine": 29,
+                 "thirty": 30}
+        total = words[match.group(1).lower()]
+        specialists = words[match.group(2).lower()]
+        actual = len([d for d in os.listdir(os.path.join(ROOT, "skills"))
+                      if os.path.isdir(os.path.join(ROOT, "skills", d))])
+        self.assertEqual(actual, total,
+                         f"README says {total} skills, the repo has {actual}")
+        self.assertEqual(total, specialists + 1,
+                         "the README count does not split into one "
+                         "orchestrator plus the specialists it names")
+
+    def test_every_skill_is_listed_in_the_readme(self):
+        """A skill that exists but is not in the README table is invisible.
+
+        The README is the pack's index, so every folder under skills/ has
+        to appear in it.
+        """
+        import re
+        with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as fh:
+            readme = fh.read()
+        listed = set(re.findall(r"^\| `(ig-[a-z-]+)` \|", readme, re.M))
+        actual = {d for d in os.listdir(os.path.join(ROOT, "skills"))
+                  if os.path.isdir(os.path.join(ROOT, "skills", d))}
+        self.assertEqual(actual - listed, set(),
+                         f"skills missing from the README: "
+                         f"{sorted(actual - listed)}")
+        self.assertEqual(listed - actual, set(),
+                         f"README lists skills that do not exist: "
+                         f"{sorted(listed - actual)}")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
