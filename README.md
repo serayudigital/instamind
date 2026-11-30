@@ -10,7 +10,7 @@ An Instagram content toolkit that scores what it produces. Not a generator
 that hands you text — a set of skills that hand you a draft, the scores that
 say where it is weak, and the one thing to fix next.
 
-Built by [Serayu Digital](https://github.com/serayudigital).
+Built by [Serayu Digital](https://serayudigital.com/).
 
 [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/serayudigital)
 
